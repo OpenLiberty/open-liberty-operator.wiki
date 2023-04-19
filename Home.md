@@ -63,7 +63,10 @@ spec:
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/120-20230406-1100/internal/deploy/kustomize/daily
+3. To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/kustomize-jy/internal/deploy/kustomize/daily, but replace the Operator image referenced [here](https://github.com/OpenLiberty/open-liberty-operator/blob/a37327a09714d451305c923487047d0a37f76697/internal/deploy/kustomize/daily/base/open-liberty-operator.yaml#L54) with the following value:
+```
+        image: image: cp.stg.icr.io/cp/open-liberty-operator@sha256:208ac26b219e6f93554bd3b6c261e862bf1a3f3e11dd219efe82b7f5c6b6a6dd
+```
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
