@@ -42,8 +42,8 @@ metadata:
   name: olo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: Open Liberty 2023-04-12
-  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:cdbeee0089e9dc28124feddfe01242c8f5ae6721619b663ec8df2eca14ab5233'
+  displayName: Open Liberty 1.2.1-rc.1
+  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:29336b13cbda6c9eabc368ae02f3d0b8d5bddfd7fc8f88aef9a67a3af726db0a'
   sourceType: grpc
 ```
  
@@ -63,12 +63,13 @@ spec:
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
+<!--
 3. To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/kustomize-jy/internal/deploy/kustomize/daily, but replace the Operator image referenced [here](https://github.com/OpenLiberty/open-liberty-operator/blob/a37327a09714d451305c923487047d0a37f76697/internal/deploy/kustomize/daily/base/open-liberty-operator.yaml#L54) with the following value:
 ```
         image: cp.stg.icr.io/cp/open-liberty-operator@sha256:208ac26b219e6f93554bd3b6c261e862bf1a3f3e11dd219efe82b7f5c6b6a6dd
 ```
-
-4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+-->
+3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
 - Configuration options within the CRs (under `.spec` section) are the same as Runtime Component Operator and WebSphere Liberty Operator. Their relevant documentations are [here](https://github.com/application-stacks/runtime-component-operator/blob/main/internal/doc/draft-user-guide-v1.adoc) and [here](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty). Just change the `apiVersion` and `kind` to the following:
 ```
