@@ -63,18 +63,10 @@ spec:
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-<!--
-3. To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/kustomize-jy/internal/deploy/kustomize/daily, but replace the Operator image referenced [here](https://github.com/OpenLiberty/open-liberty-operator/blob/a37327a09714d451305c923487047d0a37f76697/internal/deploy/kustomize/daily/base/open-liberty-operator.yaml#L54) with the following value:
-```
-        image: cp.stg.icr.io/cp/open-liberty-operator@sha256:208ac26b219e6f93554bd3b6c261e862bf1a3f3e11dd219efe82b7f5c6b6a6dd
-```
--->
-3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+3. Alternative install options:
+- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.1-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.1-rc/internal/deploy/kustomize/daily
+
+4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
-- Configuration options within the CRs (under `.spec` section) are the same as Runtime Component Operator and WebSphere Liberty Operator. Their relevant documentations are [here](https://github.com/application-stacks/runtime-component-operator/blob/main/internal/doc/draft-user-guide-v1.adoc) and [here](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty). Just change the `apiVersion` and `kind` to the following:
-```
-apiVersion: apps.openliberty.io/v1
-kind: OpenLibertyApplication
-```
-<!-- - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available -->
-<!--- Follow the documentation at https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/readme.adoc-->
+- Follow the documentation at https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1.adoc
