@@ -42,8 +42,8 @@ metadata:
   name: olo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: Open Liberty 1.2.2-rc.1
-  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:cf23a1aba7bdc92434caeed0360e6a0f053da1913230d06c0ea477eb43a16ea0'
+  displayName: Open Liberty 1.3.0-rc.1
+  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:dcfadd14894702955e5331ada7ed79d3866ba6c6d27b906fa4ae072653d28c99'
   sourceType: grpc
 ```
  
@@ -64,8 +64,8 @@ spec:
 - Complete the install with the default options
 
 3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.2.2-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.2.2-rc/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.3.0-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.3.0-rc/internal/deploy/kustomize/daily
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
