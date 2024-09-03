@@ -122,6 +122,8 @@ spec:
 
 Refer to the Kubernetes documentation for general information on [DNS Config](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config) and [DNS Policy](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy).
 
+---
+
 ### Tolerations
 
 Tolerations can be configured in OpenLibertyApplication CR using the new field:
