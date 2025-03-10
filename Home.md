@@ -42,8 +42,8 @@ metadata:
   name: olo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: Open Liberty 1.4.0-rc.3
-  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:862b5d13d923077fd6dfb99a0cc642468c6aa9c1081e4ee4c6ab9f9af37d0082'
+  displayName: Open Liberty 1.4.2-rc.1
+  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:7125a84dce608fe48f238d0eeff406f69b82738eb2fe8bb643792f77fb4480d1'
   sourceType: grpc
 ```
  
@@ -62,17 +62,18 @@ spec:
 - Click on Instances and find `olo-catalog`
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
-
+<!--
 3. Alternative install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kustomize/daily
+-->
 
-4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
 - Follow the documentation at https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1.adoc
 
 ---
-
+<!--
 ## New features in 1.4.0
 
 ### Password Encryption support
@@ -139,3 +140,4 @@ spec:
 ```
 
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
+-->
