@@ -62,13 +62,12 @@ spec:
 - Click on Instances and find `olo-catalog`
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
-<!--
-3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kustomize/daily
--->
 
-3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+3. Alternative install options:
+- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.4.2-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.4.2-rc/internal/deploy/kustomize/daily
+
+4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
 - Follow the documentation at https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1.adoc
 
