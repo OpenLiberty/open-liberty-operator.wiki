@@ -42,8 +42,8 @@ metadata:
   name: olo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: Open Liberty 1.4.2-rc.1
-  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:7125a84dce608fe48f238d0eeff406f69b82738eb2fe8bb643792f77fb4480d1'
+  displayName: Open Liberty 1.4.2-rc.2
+  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:ae92aed6c9b3e11845323b2ea44c9ed67f7d8d199065a0c9c5ab734bedf1bc94'
   sourceType: grpc
 ```
  
