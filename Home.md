@@ -136,6 +136,10 @@ Readiness:
   failureThreshold: 10
 ```
 
+References from Liberty runtime:
+- Doc: https://openliberty.io/docs/latest/health-check-microservices.html#_microprofile_health_v4_0
+- Blog: https://openliberty.io/blog/2025/06/17/25.0.0.6.html#backport (updated) (edited) 
+
 ## LTPA Key and Password Encryption
 
 - Switched to the AES-256 encryption by default. Existing LTPA keys and password encryption that were already generated with AES-128 will not change and should continue to work.
