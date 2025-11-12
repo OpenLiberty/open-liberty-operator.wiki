@@ -42,8 +42,8 @@ metadata:
   name: olo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: Open Liberty 1.5.0-rc.3
-  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:ecd02d391a42e326f6905d04082ea442c47fada38d10bc8fb13d6faf5ba49327'
+  displayName: Open Liberty 1.5.2-rc.1
+  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:ddea0324bcd019ab716e39bd0fe0c78e8a51698c8a13f60880a1caabd25e5393'
   sourceType: grpc
 ```
  
@@ -64,14 +64,86 @@ spec:
 - Complete the install with the default options
 
 3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.5.0-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.5.0-rc/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.5.2/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.5.2/internal/deploy/kustomize/daily
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
 - Follow the documentation at https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1.adoc
 
 ---
+
+
+<!--
+## New features in 1.5.0
+
+### Autoscaling
+
+- [Support for high availability (autoscaling) with additional metrics](https://github.com/WASdev/websphere-liberty-operator/issues/741) - As of now only CPU-based autoscaling is supported. This feature will add support for memory and other metrics (Kubernetes, [custom metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)). 
+
+Example:
+```
+spec:
+  resources:
+    requests:
+      cpu: "0.2"
+      memory: 64Mi
+  autoscaling:
+    maxReplicas: 5
+    minReplicas: 3
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+    metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: packets-per-second
+        target:
+          type: AverageValue
+          averageValue: 1k
+```
+
+### Performance Data
+
+- [Support Day 2 Operation to collect performance data using linperf](https://github.com/OpenLiberty/open-liberty-operator/issues/739). Additional information on lineperf: 
+  - https://www.ibm.com/support/pages/mustgather-performance-hang-or-high-cpu-issues-websphere-application-server-linux
+  - https://www.ibm.com/support/pages/node/1073532?view=full
+
+```
+kind: OpenLibertyPerformanceData
+apiVersion: apps.openliberty.io/v1
+metadata:
+  name: openliberty-performance-data-sample
+  namespace: liberty
+spec:
+  interval: 30
+  podName: Specify_Pod_Name_Here
+  timespan: 120
+```
+
+Pre-requisites:
+- Serviceability storage must be configured in WebSphereLibertyApplication
+- The application/pod image must have the following libraries added at image build time:
+```
+USER 0
+RUN command -v yum && pkgcmd=yum || pkgcmd=microdnf && ($pkgcmd update -y && $pkgcmd install -y procps-ng net-tools ncurses hostname)
+USER 1001
+```
+
+### Optional pull secrets
+
+- [Support optional pull secrets in service account](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
+
+```
+spec:
+  serviceAccount:
+    skipPullSecretValidation: true
+```
+
+### Other changes
+- The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
+- Operator SDK and other APIs are updated
+-->
 <!--
 ## New features in 1.4.0
 
@@ -141,72 +213,3 @@ spec:
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 -->
 
-
-## New features in 1.5.0
-
-### Autoscaling
-
-- [Support for high availability (autoscaling) with additional metrics](https://github.com/WASdev/websphere-liberty-operator/issues/741) - As of now only CPU-based autoscaling is supported. This feature will add support for memory and other metrics (Kubernetes, [custom metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)). 
-
-Example:
-```
-spec:
-  resources:
-    requests:
-      cpu: "0.2"
-      memory: 64Mi
-  autoscaling:
-    maxReplicas: 5
-    minReplicas: 3
-    targetCPUUtilizationPercentage: 70
-    targetMemoryUtilizationPercentage: 80
-    metrics:
-    - type: Pods
-      pods:
-        metric:
-          name: packets-per-second
-        target:
-          type: AverageValue
-          averageValue: 1k
-```
-
-### Performance Data
-
-- [Support Day 2 Operation to collect performance data using linperf](https://github.com/OpenLiberty/open-liberty-operator/issues/739). Additional information on lineperf: 
-  - https://www.ibm.com/support/pages/mustgather-performance-hang-or-high-cpu-issues-websphere-application-server-linux
-  - https://www.ibm.com/support/pages/node/1073532?view=full
-
-```
-kind: OpenLibertyPerformanceData
-apiVersion: apps.openliberty.io/v1
-metadata:
-  name: openliberty-performance-data-sample
-  namespace: liberty
-spec:
-  interval: 30
-  podName: Specify_Pod_Name_Here
-  timespan: 120
-```
-
-Pre-requisites:
-- Serviceability storage must be configured in WebSphereLibertyApplication
-- The application/pod image must have the following libraries added at image build time:
-```
-USER 0
-RUN command -v yum && pkgcmd=yum || pkgcmd=microdnf && ($pkgcmd update -y && $pkgcmd install -y procps-ng net-tools ncurses hostname)
-USER 1001
-```
-
-### Optional pull secrets
-
-- [Support optional pull secrets in service account](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
-
-```
-spec:
-  serviceAccount:
-    skipPullSecretValidation: true
-```
-
-### Other changes
-- The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
-- Operator SDK and other APIs are updated
