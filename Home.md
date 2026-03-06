@@ -73,4 +73,4 @@ spec:
 
 ---
 
-## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-160) details of new features in 1.6.0.
+## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-160) for details and configuration samples for the new features in 1.6.0.
