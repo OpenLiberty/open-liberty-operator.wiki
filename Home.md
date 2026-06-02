@@ -11,7 +11,7 @@
  - Select `Edit Secret`.
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
-2. To install the Operator using Operator Lifecycle Manager (OLM). Skip 2.1, 2.2 and 2.3 and follow step 3 if you want to use the kustomize-based install option:
+<!--2. To install the Operator using Operator Lifecycle Manager (OLM). Skip 2.1, 2.2 and 2.3 and follow step 3 if you want to use the kustomize-based install option:
 
 2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
@@ -34,7 +34,6 @@ spec:
 (To apply the resources, create a file and then copy and paste the contents above on your oc enabled system and run oc apply -f \<fileName>\)
 
 2.2. Add the CatalogSource for Open Liberty Operator:
-<!--Use the latest release available [here](https://github.com/WASdev/websphere-liberty-operator/releases) as the tag name of the image (i.e. `1.0.0-20220405-1800`)-->
 ```yaml
 apiVersion: operators.coreos.com/v1alpha1
 kind: CatalogSource
@@ -63,9 +62,13 @@ spec:
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.6.0/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.6.0/internal/deploy/kustomize/daily
+3. Alternative install options:-->
+
+**Note: CatalogSource based install option is not available yet for 1.6.2 release candidate due to the wider infrastructure related issue. When it's available, we'll add the details here and notify.**
+
+2. Install options:
+- To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.6.2/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.6.2/internal/deploy/kustomize/daily
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/OpenLiberty/open-liberty-operator/tree/main/config/samples)
@@ -73,4 +76,4 @@ spec:
 
 ---
 
-## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-160) for details and configuration samples for the new features in 1.6.0.
+## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-162) for details and configuration samples for the new features in 1.6.2.
