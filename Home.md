@@ -11,7 +11,7 @@
  - Select `Edit Secret`.
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
-<!--2. To install the Operator using Operator Lifecycle Manager (OLM). Skip 2.1, 2.2 and 2.3 and follow step 3 if you want to use the kustomize-based install option:
+2. To install the Operator using Operator Lifecycle Manager (OLM). Skip 2.1, 2.2 and 2.3 and follow step 3 if you want to use the kustomize-based install option:
 
 2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
@@ -41,8 +41,8 @@ metadata:
   name: olo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: Open Liberty 1.6.0-rc.3
-  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:f26bf967453a2e285882a4790d0f3c06af514d8433321a45b45c6aad9fd96a27'
+  displayName: Open Liberty 1.6.2-rc.1
+  image: 'icr.io/appcafe/open-liberty-operator-catalog@sha256:41b068a8eafa50e47fd3b33388b49257a4fb35c6704ccd77a10a4a1b25884041'
   sourceType: grpc
 ```
  
@@ -62,11 +62,8 @@ spec:
 - Either update image SHA value from wiki or just delete `olo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. Alternative install options:-->
+3. Alternative install options:
 
-**Note: CatalogSource based install option is not available yet for 1.6.2 release candidate due to the wider infrastructure related issue. When it's available, we'll add the details here and notify.**
-
-2. Install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.6.2/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/OpenLiberty/open-liberty-operator/tree/deploy-1.6.2/internal/deploy/kustomize/daily
 
